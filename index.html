@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Banking &amp; Insurance Alumni — Department of Banking &amp; Insurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --pine:#173A30;
+    --pine-2:#0E2620;
+    --gold:#B0832F;
+    --gold-soft:#DCBE7B;
+    --paper:#F5F2EA;
+    --ivory:#FCFBF5;
+    --line:#E3DDCC;
+    --line-2:#D4CCB6;
+    --text:#1A2420;
+    --muted:#5C655D;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--text);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:"Bodoni Moda",Georgia,serif}
+  h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.005em}
+  .mono,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 12%,var(--line-2) 88%,transparent)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:60;background:rgba(245,242,234,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .seal{width:46px;height:46px;flex:0 0 auto}
+  .brand b{font-family:"Bodoni Moda",serif;font-weight:600;font-size:1.12rem;letter-spacing:.01em;display:block}
+  .brand span{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px}
+  nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+  nav a{font-family:"Hanken Grotesk",sans-serif;font-size:.86rem;font-weight:500;color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--pine)}
+  .btn{font-family:"Hanken Grotesk",sans-serif;font-size:.86rem;font-weight:600;padding:12px 22px;border-radius:4px;border:1px solid var(--pine);background:var(--pine);color:var(--ivory);cursor:pointer;transition:transform .15s,background .2s,color .2s;letter-spacing:.01em}
+  .btn:hover{transform:translateY(-1px);background:var(--pine-2)}
+  .btn.ghost{background:transparent;color:var(--pine)}
+  .btn.ghost:hover{background:var(--pine);color:var(--ivory)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn.gold:hover{background:#946c22;border-color:#946c22}
+  .menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:4px;padding:9px 14px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;background:var(--pine);color:var(--ivory);overflow:hidden}
+  #guilloche{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,transparent 30%,rgba(14,38,32,.55) 100%);pointer-events:none}
+  .hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center;padding:104px 0 90px}
+  .hero .eyebrow{color:var(--gold-soft);margin-bottom:26px}
+  .hero h1{font-size:clamp(2.7rem,6.2vw,5.2rem);font-weight:600;letter-spacing:-.015em}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--gold-soft)}
+  .hero .lead{font-size:1.16rem;max-width:40ch;color:#CFD8D1;margin-top:26px;line-height:1.6}
+  .hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+  .hero-side{padding-left:40px;border-left:1px solid rgba(220,190,123,.3)}
+  .hero-side .stat{padding:18px 0;border-bottom:1px solid rgba(220,190,123,.18)}
+  .hero-side .stat:last-child{border-bottom:none}
+  .hero-side .num{font-family:"Bodoni Moda",serif;font-weight:600;font-size:2.5rem;color:#fff;line-height:1}
+  .hero-side .lab{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#9BACA3;margin-top:8px}
+
+  /* trust strip */
+  .trust{background:var(--pine-2);color:#A9B8B0;padding:18px 0}
+  .trust .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  .trust .dot{color:var(--gold)}
+
+  /* about */
+  .about{padding:104px 0}
+  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:start}
+  .about h2{font-size:clamp(2rem,3.6vw,2.9rem)}
+  .about h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .about .eyebrow{margin-bottom:16px}
+  .about p.body{color:var(--muted);font-size:1.08rem;margin-top:20px}
+  .ledger{margin-top:34px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--ivory)}
+  .ledger div{padding:24px 26px;border-bottom:1px solid var(--line)}
+  .ledger div:last-child{border-bottom:none}
+  .ledger .mono{display:block;color:var(--gold);font-size:.68rem;letter-spacing:.16em;margin-bottom:9px}
+  .ledger h3{font-family:"Bodoni Moda",serif;font-size:1.16rem;font-weight:600}
+  .ledger p{font-size:.98rem;color:var(--muted);margin-top:5px}
+
+  /* timeline */
+  .legacy{background:var(--pine-2);color:var(--ivory);padding:104px 0}
+  .legacy .eyebrow{color:var(--gold-soft)}
+  .legacy h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px;max-width:20ch}
+  .legacy h2 em{font-style:italic;font-weight:400;color:var(--gold-soft)}
+  .track{margin-top:58px;display:flex;overflow-x:auto;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;position:relative}
+  .track::-webkit-scrollbar{height:5px}.track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:9px}
+  .track::before{content:"";position:absolute;top:10px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(220,190,123,.45) 5%,rgba(220,190,123,.45) 95%,transparent)}
+  .node{flex:0 0 248px;padding-right:40px;position:relative}
+  .node .dot{width:20px;height:20px;border-radius:50%;background:var(--pine-2);border:1px solid var(--gold);display:grid;place-items:center;position:relative;z-index:2;transition:transform .2s}
+  .node .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);transition:transform .2s}
+  .node:hover .dot{transform:scale(1.1)}.node:hover .dot::after{transform:scale(1.5)}
+  .node .yr{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.08em;color:var(--gold-soft);margin-top:20px}
+  .node h3{font-family:"Bodoni Moda",serif;font-size:1.18rem;font-weight:600;margin-top:9px}
+  .node p{font-size:.92rem;color:#9BACA3;margin-top:7px;line-height:1.55}
+
+  /* stats band */
+  .band{background:var(--gold);color:#3a2c0c}
+  .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+  .band .cell{padding:52px 28px;border-right:1px solid rgba(58,44,12,.18);text-align:center}
+  .band .cell:last-child{border-right:none}
+  .band .num{font-family:"Bodoni Moda",serif;font-weight:700;font-size:2.9rem;line-height:1}
+  .band .lab{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+
+  /* spotlights */
+  .spot{padding:104px 0}
+  .spot-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:22px}
+  .spot h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px}
+  .spot h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+  .card{background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:30px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 24px 50px -28px rgba(23,58,48,.45);border-color:var(--line-2)}
+  .avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Bodoni Moda",serif;font-weight:600;font-size:1.4rem;color:#fff;border:2px solid var(--gold-soft)}
+  .card .nm{font-family:"Bodoni Moda",serif;font-weight:600;font-size:1.26rem;margin-top:20px}
+  .card .role{color:var(--muted);font-size:.96rem;margin-top:4px}
+  .card .yr{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:16px;display:inline-block;border:1px solid var(--line-2);padding:5px 11px;border-radius:99px}
+  .card blockquote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:1.04rem;line-height:1.5;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+
+  /* events */
+  .events{background:var(--ivory);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:104px 0}
+  .events h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px}
+  .ev-list{margin-top:44px;border-top:1px solid var(--line)}
+  .ev{display:grid;grid-template-columns:110px 1fr auto;gap:30px;align-items:center;padding:28px 6px;border-bottom:1px solid var(--line);transition:padding-left .2s,background .2s}
+  .ev:hover{padding-left:16px;background:var(--paper)}
+  .ev .date{text-align:center}
+  .ev .date .d{font-family:"Bodoni Moda",serif;font-weight:700;font-size:2.1rem;line-height:1}
+  .ev .date .m{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+  .ev h3{font-family:"Bodoni Moda",serif;font-size:1.3rem;font-weight:600}
+  .ev .meta{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);letter-spacing:.03em;margin-top:7px}
+  .ev .tag{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border-radius:99px;border:1px solid var(--pine);color:var(--pine);white-space:nowrap}
+
+  /* directory */
+  .dir{padding:104px 0}
+  .dir h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px}
+  .controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:40px}
+  .controls input,.controls select{font-family:"Hanken Grotesk",sans-serif;font-size:.92rem;padding:14px 16px;border:1px solid var(--line-2);border-radius:5px;background:var(--ivory);color:var(--text);width:100%}
+  .controls input:focus,.controls select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .dir-count{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em;margin-top:20px}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  thead th{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:15px 16px;border-bottom:1px solid var(--line-2)}
+  tbody td{padding:17px 16px;border-bottom:1px solid var(--line);font-size:.97rem;vertical-align:middle}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:var(--ivory)}
+  .who{display:flex;align-items:center;gap:13px}
+  .who .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Bodoni Moda",serif;font-weight:600;font-size:.88rem;color:#fff;flex:0 0 auto}
+  .who b{font-weight:600}
+  .cell-mono{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted)}
+  .empty{padding:44px 16px;text-align:center;color:var(--muted)}
+
+  /* involve */
+  .involve{background:var(--pine);color:var(--ivory);padding:104px 0}
+  .involve .eyebrow{color:var(--gold-soft)}
+  .involve h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px;max-width:22ch}
+  .involve h2 em{font-style:italic;font-weight:400;color:var(--gold-soft)}
+  .icards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(220,190,123,.22);border:1px solid rgba(220,190,123,.22);border-radius:8px;overflow:hidden;margin-top:50px}
+  .icard{background:var(--pine);padding:36px;transition:background .25s}
+  .icard:hover{background:var(--pine-2)}
+  .icard .n{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.1em;color:var(--gold-soft)}
+  .icard h3{font-family:"Bodoni Moda",serif;font-size:1.4rem;font-weight:600;margin-top:16px}
+  .icard p{color:#9BACA3;font-size:.97rem;margin-top:11px;line-height:1.6}
+  .icard a{display:inline-block;margin-top:20px;font-family:"Hanken Grotesk",sans-serif;font-weight:600;font-size:.86rem;color:var(--gold-soft);border-bottom:1px solid rgba(220,190,123,.4);padding-bottom:3px}
+
+  /* join */
+  .join{padding:104px 0}
+  .join-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .join h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px}
+  .join h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .join p.body{color:var(--muted);margin-top:20px}
+  form.reg{background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:36px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:18px}
+  .field label{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+  .field input,.field select{width:100%;font-family:"Hanken Grotesk",sans-serif;font-size:.97rem;padding:13px 15px;border:1px solid var(--line-2);border-radius:5px;background:var(--paper);color:var(--text)}
+  .field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .formnote{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted);margin-top:10px;line-height:1.6}
+  .ok{display:none;background:var(--pine);color:var(--ivory);border-radius:5px;padding:15px 17px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;margin-top:8px}
+
+  /* footer */
+  footer{background:var(--pine-2);color:#9BACA3;padding:72px 0 32px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px}
+  footer h4{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:11px;font-size:.94rem}
+  footer a:hover{color:var(--ivory)}
+  footer p.tag{font-family:"Bodoni Moda",serif;font-style:italic;color:#fff;font-size:1.08rem;max-width:30ch;margin-top:16px;line-height:1.45}
+  .news{display:flex;gap:8px;margin-top:14px}
+  .news input{flex:1;font-family:"IBM Plex Mono",monospace;font-size:.78rem;padding:12px;border-radius:4px;border:1px solid rgba(220,190,123,.25);background:transparent;color:var(--ivory)}
+  .news input:focus{outline:1px solid var(--gold)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.05em}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid,.about-grid,.join-grid{grid-template-columns:1fr;gap:44px}
+    .hero-side{border-left:none;padding-left:0;border-top:1px solid rgba(220,190,123,.3);padding-top:8px}
+    .hero-side .stat{display:flex;align-items:baseline;justify-content:space-between}
+    .cards,.icards{grid-template-columns:1fr}
+    .band .wrap{grid-template-columns:1fr 1fr}
+    .band .cell{border-bottom:1px solid rgba(58,44,12,.18)}
+    .band .cell:nth-child(2){border-right:none}
+    .controls{grid-template-columns:1fr}
+    .ev{grid-template-columns:74px 1fr;gap:18px}.ev .tag{display:none}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    nav ul{display:none}.menu-btn{display:block}
+  }
+  @media(max-width:560px){
+    body{font-size:16px}
+    .row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    table thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
+    tbody td{border:none;padding:5px 4px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#173A30" stroke-width="2"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#B0832F" stroke-width="1"/>
+        <text x="50" y="58" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="30" font-weight="600" fill="#173A30">B&amp;I</text>
+      </svg>
+      <span><b>Alumni Society</b><span>Banking &amp; Insurance</span></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about">Society</a></li>
+        <li><a href="#legacy">Heritage</a></li>
+        <li><a href="#alumni">Members</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#directory">Directory</a></li>
+        <li><a class="btn ghost" href="#join">Register</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" onclick="document.querySelector('nav ul').scrollIntoView()">Menu</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="guilloche"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Established 1989 · A society of stewards</div>
+      <h1>The relationships you build here are the kind that <em>compound.</em></h1>
+      <p class="lead">For more than three decades, graduates of Banking &amp; Insurance have looked after one another — opening doors, sharing what the market is really doing, and steadying the next generation through their first big decisions.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#join">Register as alumni</a>
+        <a class="btn ghost" href="#directory" style="border-color:rgba(220,190,123,.45);color:var(--ivory)">Open the directory</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="stat"><div class="num">8,600+</div><div class="lab">Members on the roll</div></div>
+      <div class="stat"><div class="num">41</div><div class="lab">Countries</div></div>
+      <div class="stat"><div class="num">36</div><div class="lab">Graduating cohorts</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span>Banks</span><span class="dot">◆</span><span>Insurers &amp; Reinsurers</span><span class="dot">◆</span><span>Risk &amp; Actuarial</span><span class="dot">◆</span><span>Central Banks &amp; Regulators</span><span class="dot">◆</span><span>Fintech</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">What the society is for</div>
+      <h2>A profession built on <em>trust</em> deserves a network built the same way.</h2>
+    </div>
+    <div class="reveal">
+      <p class="body">The Banking &amp; Insurance Alumni Society keeps thirty-six cohorts of graduates connected — to each other, and to the department that trained them in credit, risk, underwriting, and the quiet discipline of looking after other people's money. It exists to make a warm introduction possible, to put experience within reach of those just starting out, and to keep funding the scholarships that brought many of us here.</p>
+      <div class="ledger">
+        <div><span class="mono">CLAUSE I · CONNECT</span><h3>Stay on the roll</h3><p>One profile, kept current — so a classmate from 2002 can still reach you in 2026.</p></div>
+        <div><span class="mono">CLAUSE II · MENTOR</span><h3>Underwrite a career</h3><p>Lend an hour to a final-year student: a mock interview, a CV read, an honest word about the desk.</p></div>
+        <div><span class="mono">CLAUSE III · ENDOW</span><h3>Fund the next cohort</h3><p>Need-based scholarships and the CFA/actuarial exam fund run largely on alumni giving.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERITAGE / TIMELINE -->
+<section class="legacy" id="legacy">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The long horizon</div>
+      <h2>Thirty-six cohorts, one continuous <em>ledger.</em></h2>
+    </div>
+    <div class="track">
+      <div class="node reveal"><div class="dot"></div><div class="yr">1989 — '95</div><h3>The founding cohorts</h3><p>The department opens as the country's banking sector modernises; its first graduates head straight to the trading floors.</p></div>
+      <div class="node reveal"><div class="dot"></div><div class="yr">1996 — '03</div><h3>Insurance comes of age</h3><p>A dedicated actuarial track is added; alumni begin clearing professional exams in record numbers.</p></div>
+      <div class="node reveal"><div class="dot"></div><div class="yr">2004 — '10</div><h3>Risk takes centre stage</h3><p>Post-crisis, graduates move into risk, compliance, and central banking; the society formalises its charter.</p></div>
+      <div class="node reveal"><div class="dot"></div><div class="yr">2011 — '17</div><h3>Capital meets code</h3><p>Alumni found payment, lending, and insurtech ventures; the first mentorship cohort is matched.</p></div>
+      <div class="node reveal"><div class="dot"></div><div class="yr">2018 — '23</div><h3>A global roll</h3><p>Members now sit in 41 countries — from reinsurance hubs to regulators and ratings agencies.</p></div>
+      <div class="node reveal"><div class="dot"></div><div class="yr">2024 — now</div><h3>You, here</h3><p>The newest cohorts join a society 8,600 strong — and many begin giving back in their first year out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="band">
+  <div class="wrap">
+    <div class="cell"><div class="num">8,634</div><div class="lab">Members on the roll</div></div>
+    <div class="cell"><div class="num">290+</div><div class="lab">Active mentors</div></div>
+    <div class="cell"><div class="num">$3.4M</div><div class="lab">Scholarships endowed</div></div>
+    <div class="cell"><div class="num">62</div><div class="lab">Alumni-founded firms</div></div>
+  </div>
+</section>
+
+<!-- SPOTLIGHTS -->
+<section class="spot" id="alumni">
+  <div class="wrap">
+    <div class="spot-head">
+      <div class="reveal">
+        <div class="eyebrow">From the roll</div>
+        <h2>Members in <em>practice</em></h2>
+      </div>
+      <a class="btn ghost reveal" href="#directory">See the full directory</a>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="avatar" style="background:#1F5C4D">FA</div>
+        <div class="nm">Farhana Ahmed</div>
+        <div class="role">Head of Credit Risk, regional bank</div>
+        <span class="yr">Cohort of 2007</span>
+        <blockquote>"My first analyst seat came from a senior I met at a reunion. I mentor now because someone vouched for me once."</blockquote>
+      </div>
+      <div class="card reveal">
+        <div class="avatar" style="background:#9A7322">SR</div>
+        <div class="nm">Sajid Rahman</div>
+        <div class="role">Appointed Actuary, life insurer</div>
+        <span class="yr">Cohort of 2010</span>
+        <blockquote>"The exam fund covered three of my sittings. Endowing it now is simply paying the premium forward."</blockquote>
+      </div>
+      <div class="card reveal">
+        <div class="avatar" style="background:#33473E">NK</div>
+        <div class="nm">Dr. Nuzhat Karim</div>
+        <div class="role">Economist, central bank · returned to teach</div>
+        <span class="yr">Cohort of 2003</span>
+        <blockquote>"I left for the policy world and came back to lecture in the same hall. The ledger really is continuous."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">On the calendar</div>
+      <h2>Events &amp; reunions</h2>
+    </div>
+    <div class="ev-list">
+      <div class="ev reveal">
+        <div class="date"><div class="d">25</div><div class="m">Jul</div></div>
+        <div><h3>Annual Reunion &amp; Founders' Dinner</h3><div class="meta">Grand Hall, City Campus · 7:00 PM · All cohorts</div></div>
+        <span class="tag">In person</span>
+      </div>
+      <div class="ev reveal">
+        <div class="date"><div class="d">09</div><div class="m">Aug</div></div>
+        <div><h3>Risk, Regulation &amp; the Year Ahead — alumni panel</h3><div class="meta">Online webinar · 6:30 PM · Open to current students</div></div>
+        <span class="tag">Webinar</span>
+      </div>
+      <div class="ev reveal">
+        <div class="date"><div class="d">13</div><div class="m">Sep</div></div>
+        <div><h3>Mentorship matching: autumn cohort</h3><div class="meta">Hybrid · Sign-ups close Sep 1 · Mentors &amp; mentees</div></div>
+        <span class="tag">Program</span>
+      </div>
+      <div class="ev reveal">
+        <div class="date"><div class="d">18</div><div class="m">Oct</div></div>
+        <div><h3>Careers in Insurance &amp; Actuarial Science</h3><div class="meta">City Campus, Room 204 · 5:00 PM · Final-year students</div></div>
+        <span class="tag">Careers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTORY -->
+<section class="dir" id="directory">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Find your people</div>
+      <h2>Alumni directory</h2>
+    </div>
+    <div class="controls reveal">
+      <input id="q" type="text" placeholder="Search by name, firm, or city…" aria-label="Search alumni" />
+      <select id="cohort" aria-label="Filter by cohort">
+        <option value="">All cohorts</option>
+        <option value="1989">1989 – 1999</option>
+        <option value="2000">2000 – 2009</option>
+        <option value="2010">2010 – 2019</option>
+        <option value="2020">2020 – now</option>
+      </select>
+      <select id="field" aria-label="Filter by field">
+        <option value="">All fields</option>
+        <option>Banking</option>
+        <option>Insurance</option>
+        <option>Risk &amp; Actuarial</option>
+        <option>Regulation / Policy</option>
+        <option>Fintech</option>
+        <option>Academia</option>
+      </select>
+    </div>
+    <div class="dir-count" id="count"></div>
+    <table>
+      <thead><tr><th>Member</th><th>Cohort</th><th>Field</th><th>Now at</th><th>Location</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- INVOLVE -->
+<section class="involve">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Three ways to stay close</div>
+      <h2>The roll is only worth what we put <em>into</em> it.</h2>
+    </div>
+    <div class="icards">
+      <div class="icard reveal">
+        <div class="n">→ MENTOR</div><h3>Mentor a student</h3>
+        <p>One hour a month: review a CV, run a mock interview, or simply answer "what's the desk actually like?"</p>
+        <a href="#join">Become a mentor</a>
+      </div>
+      <div class="icard reveal">
+        <div class="n">→ RECRUIT</div><h3>Open a door</h3>
+        <p>Hiring analysts, actuarial trainees, or interns? Share roles directly with graduates and final-year students.</p>
+        <a href="#join">Post a role</a>
+      </div>
+      <div class="icard reveal">
+        <div class="n">→ ENDOW</div><h3>Fund a scholarship</h3>
+        <p>Alumni giving covers need-based tuition and professional exam fees. Every gift is named and accounted for.</p>
+        <a href="#join">Support the fund</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="wrap join-grid">
+    <div class="reveal">
+      <div class="eyebrow">Two minutes · one profile</div>
+      <h2>Join the <em>society.</em></h2>
+      <p class="body">Add yourself to the roll so classmates can find you, receive the reunion and events calendar, and choose how you'd like to be involved. Your details are shared only with verified members.</p>
+    </div>
+    <form class="reg reveal" id="regForm" novalidate>
+      <div class="row">
+        <div class="field"><label for="fn">Full name</label><input id="fn" required placeholder="e.g. Farhana Ahmed" /></div>
+        <div class="field"><label for="yr">Cohort (year)</label><input id="yr" required placeholder="e.g. 2007" inputmode="numeric" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="em">Email</label><input id="em" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="co">Current firm / role</label><input id="co" placeholder="e.g. Head of Credit Risk" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="lo">Location</label><input id="lo" placeholder="City, Country" /></div>
+        <div class="field"><label for="iv">I'd like to</label>
+          <select id="iv">
+            <option>Reconnect &amp; be listed</option>
+            <option>Mentor students</option>
+            <option>Post opportunities</option>
+            <option>Support the fund</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn gold" type="submit" style="width:100%;padding:15px">Add me to the roll</button>
+      <div class="formnote">By joining you agree to be listed in the members-only directory. You may update or remove your profile at any time.</div>
+      <div class="ok" id="ok">✓ Welcome to the roll — your profile is in. (Demo only: nothing was actually submitted.)</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" style="width:52px;height:52px">
+          <circle cx="50" cy="50" r="47" fill="none" stroke="#DCBE7B" stroke-width="2"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#DCBE7B" stroke-width="1" opacity=".5"/>
+          <text x="50" y="58" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="30" font-weight="600" fill="#DCBE7B">B&amp;I</text>
+        </svg>
+        <p class="tag">The relationships you build here are the kind that compound.</p>
+      </div>
+      <div>
+        <h4>The society</h4>
+        <ul><li><a href="#about">About</a></li><li><a href="#legacy">Heritage</a></li><li><a href="#alumni">Members</a></li><li><a href="#directory">Directory</a></li></ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul><li><a href="#join">Become a mentor</a></li><li><a href="#join">Post a role</a></li><li><a href="#join">Endow the fund</a></li><li><a href="#events">Events</a></li></ul>
+      </div>
+      <div>
+        <h4>The quarterly dispatch</h4>
+        <p style="font-size:.92rem">Events, openings, and members in the news — four times a year.</p>
+        <div class="news">
+          <input type="email" placeholder="Email address" aria-label="Newsletter email" />
+          <button class="btn gold" type="button" onclick="this.textContent='Subscribed ✓'">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 1989–2026 Department of Banking &amp; Insurance · Alumni Society</span>
+      <span>Privacy · Charter · alumni@banking-insurance.example.edu</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---- guilloché (banknote engraving) ---- */
+  (function(){
+    const c=document.getElementById('guilloche'),x=c.getContext('2d');
+    const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let w,h,t=0,raf;
+    function size(){const r=c.parentElement.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+    function rosette(cx,cy,R,r,d,turns,phase){
+      x.beginPath();
+      const ratio=(R-r)/r;
+      for(let a=0;a<=Math.PI*2*turns;a+=0.012){
+        const px=cx+(R-r)*Math.cos(a)+d*Math.cos(ratio*a+phase);
+        const py=cy+(R-r)*Math.sin(a)-d*Math.sin(ratio*a+phase);
+        a===0?x.moveTo(px,py):x.lineTo(px,py);
+      }
+      x.stroke();
+    }
+    function draw(){
+      x.clearRect(0,0,w,h);
+      x.lineWidth=0.6;
+      const cx=w*0.74,cy=h*0.42,s=Math.min(w,h);
+      // layered rosettes — fine gold engraving
+      const sets=[
+        {R:s*0.30,r:s*0.083,d:s*0.10,turns:24,a:0.16},
+        {R:s*0.24,r:s*0.052,d:s*0.075,turns:18,a:0.13},
+        {R:s*0.17,r:s*0.034,d:s*0.05,turns:14,a:0.11}
+      ];
+      sets.forEach((o,i)=>{
+        x.strokeStyle='rgba(220,190,123,'+o.a+')';
+        rosette(cx,cy,o.R,o.r,o.d,o.turns, t*(i%2?-1:1));
+      });
+      // faint concentric guide rings
+      x.strokeStyle='rgba(220,190,123,0.06)';
+      for(let k=1;k<=4;k++){x.beginPath();x.arc(cx,cy,s*0.30*k/4,0,7);x.stroke();}
+      if(!reduce){t+=0.0015;raf=requestAnimationFrame(draw);}
+    }
+    function init(){size();draw();}
+    window.addEventListener('resize',()=>{cancelAnimationFrame(raf);size();if(reduce)draw();else draw();});
+    init();
+  })();
+
+  /* ---- scroll reveal ---- */
+  (function(){
+    const els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return;}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    els.forEach((e,i)=>{e.style.transitionDelay=(i%3)*70+'ms';io.observe(e);});
+  })();
+
+  /* ---- directory ---- */
+  const DATA=[
+    {n:"Farhana Ahmed",y:2007,f:"Banking",co:"Regional bank · Head of Credit Risk",l:"Dhaka, Bangladesh",c:"#1F5C4D"},
+    {n:"Sajid Rahman",y:2010,f:"Insurance",co:"Life insurer · Appointed Actuary",l:"Kuala Lumpur, Malaysia",c:"#9A7322"},
+    {n:"Dr. Nuzhat Karim",y:2003,f:"Regulation / Policy",co:"Central bank · Senior Economist",l:"On campus",c:"#33473E"},
+    {n:"Imran Hossain",y:2016,f:"Fintech",co:"Payments startup · Co-founder",l:"Singapore",c:"#6E5318"},
+    {n:"Mahjabin Alam",y:2021,f:"Risk & Actuarial",co:"Reinsurer · Pricing Analyst",l:"London, UK",c:"#235C66"},
+    {n:"Rezaul Karim",y:1996,f:"Banking",co:"Commercial bank · Managing Director",l:"Dubai, UAE",c:"#5A4018"},
+    {n:"Priyanka Saha",y:2014,f:"Risk & Actuarial",co:"Consulting · Actuarial Manager",l:"Mumbai, India",c:"#1F5C4D"},
+    {n:"Tahmid Chowdhury",y:2009,f:"Regulation / Policy",co:"Securities regulator · Director",l:"Dhaka, Bangladesh",c:"#9A7322"},
+    {n:"Sadia Noor",y:2022,f:"Banking",co:"Investment bank · Analyst",l:"Hong Kong",c:"#33473E"},
+    {n:"Arif Mahmud",y:2012,f:"Insurance",co:"Broker · Head of Underwriting",l:"Toronto, Canada",c:"#235C66"},
+    {n:"Lubna Yasmin",y:2005,f:"Academia",co:"Returned to the department · Lecturer",l:"On campus",c:"#6E5318"},
+    {n:"Naimur Rahman",y:2024,f:"Fintech",co:"Insurtech · Founding engineer",l:"Remote",c:"#5A4018"}
+  ];
+  const rows=document.getElementById('rows'),q=document.getElementById('q'),fc=document.getElementById('cohort'),ff=document.getElementById('field'),count=document.getElementById('count');
+  const initials=s=>s.replace(/Dr\.\s*/,'').split(' ').slice(0,2).map(w=>w[0]).join('');
+  function render(){
+    const term=q.value.trim().toLowerCase(),dec=fc.value,field=ff.value;
+    const out=DATA.filter(d=>{
+      const hit=!term||(d.n+d.co+d.l).toLowerCase().includes(term);
+      const inDec=!dec||(dec==="2020"&&d.y>=2020)||(dec==="1989"&&d.y<2000)||(dec==="2000"&&d.y>=2000&&d.y<2010)||(dec==="2010"&&d.y>=2010&&d.y<2020);
+      const fld=!field||d.f===field;
+      return hit&&inDec&&fld;
+    });
+    count.textContent=out.length+" of "+DATA.length+" members shown";
+    rows.innerHTML=out.length?out.map(d=>`<tr>
+      <td><div class="who"><span class="av" style="background:${d.c}">${initials(d.n)}</span><b>${d.n}</b></div></td>
+      <td class="cell-mono">'${String(d.y).slice(2)}</td>
+      <td>${d.f}</td>
+      <td>${d.co}</td>
+      <td class="cell-mono">${d.l}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">No members match those filters yet. Try widening your search.</td></tr>`;
+  }
+  [q,fc,ff].forEach(el=>el.addEventListener('input',render));
+  render();
+
+  /* ---- join form ---- */
+  document.getElementById('regForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const fn=document.getElementById('fn'),em=document.getElementById('em'),yr=document.getElementById('yr');
+    let bad=false;[fn,em,yr].forEach(f=>{if(!f.value.trim()){f.style.borderColor='#9c3a2e';bad=true;}else{f.style.borderColor='';}});
+    if(bad)return;
+    document.getElementById('ok').style.display='block';
+    this.querySelector('button[type=submit]').textContent='Added ✓';
+  });
+</script>
+</body>
+</html>
